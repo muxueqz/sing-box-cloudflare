@@ -2,7 +2,7 @@ name: Build Podman Image
 
 on:
   push:
-    branches: [main]
+    branches: [main, warp]
   workflow_dispatch:
 
 permissions:
@@ -23,8 +23,12 @@ jobs:
         run: |
           podman build \
             -t "$IMAGE:${{ github.sha }}" \
-            -t "$IMAGE:latest" \
+            -t "$IMAGE:${{ github.ref_name }}" \
             .
+
+      - name: Tag latest (main only)
+        if: github.ref_name == 'main'
+        run: podman tag "$IMAGE:${{ github.sha }}" "$IMAGE:latest"
 
       - name: Login to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
@@ -32,4 +36,7 @@ jobs:
       - name: Push image
         run: |
           podman push "$IMAGE:${{ github.sha }}"
-          podman push "$IMAGE:latest"
+          podman push "$IMAGE:${{ github.ref_name }}"
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            podman push "$IMAGE:latest"
+          fi
