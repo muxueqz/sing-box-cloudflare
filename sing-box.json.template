@@ -63,7 +63,7 @@
       "name": "wg0",
       "mtu": 1280,
       "address": $WARP_LOCAL_ADDRESS,
-      "private_key": "$WARP_PRIVATE_KEY",
+      "private_key": $WARP_PRIVATE_KEY,
       "domain_resolver": {
         "server": "local",
         "strategy": "prefer_ipv6"
