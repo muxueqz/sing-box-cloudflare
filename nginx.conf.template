@@ -16,13 +16,43 @@ http {
             index  index.html index.htm;
         }
 
-        # VLESS WS 反向代理
+        # VLESS WS 反向代理（走 WARP 出站，Google 域名除外）
         location /ws/$UUID {
             if ($http_upgrade != "websocket") {
                 return 404;
             }
             proxy_redirect off;
             proxy_pass http://127.0.0.1:10000;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # VLESS WS 反向代理（完全直连，不经过 WARP）
+        location /ws-no-warp/$UUID {
+            if ($http_upgrade != "websocket") {
+                return 404;
+            }
+            proxy_redirect off;
+            proxy_pass http://127.0.0.1:10002;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # VLESS WS 反向代理（不使用 WARP：Google 域名直连，其他 IPv4 走 WARP）
+        location /ws-no-google-warp/$UUID {
+            if ($http_upgrade != "websocket") {
+                return 404;
+            }
+            proxy_redirect off;
+            proxy_pass http://127.0.0.1:10001;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection "upgrade";

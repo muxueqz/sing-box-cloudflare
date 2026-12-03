@@ -25,5 +25,12 @@ RUN chmod +x /entrypoint.sh
 # 默认环境变量（可以在运行时覆盖）
 ENV UUID=""
 ENV TUNNEL_TOKEN=""
+# WARP 账号密钥（warp-reg 或 wgcf 生成，见 README）
+ENV WARP_PRIVATE_KEY=""
+ENV WARP_RESERVED=""
+# WARP endpoint：默认域名（A/AAAA 双栈）；IPv6-only 机器可覆盖为 2606:4700:d0::a29f:c001
+ENV WARP_SERVER=""
+# 注册时分配的 WARP IPv6（形如 2606:4700:xxx/128），填了会加入隧道本机地址
+ENV WARP_IPV6=""
 
 ENTRYPOINT ["/entrypoint.sh"]
