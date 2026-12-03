@@ -46,14 +46,11 @@ wgcf register --accept-tos && wgcf generate
 
 取输出的 `private_key` 填入 `WARP_PRIVATE_KEY`，`reserved` 数组填入
 `WARP_RESERVED`（如 `[123,45,78]`）。密钥长期复用，无需重复生成。
+`WARP_RESERVED` 可选（缺省 `[0,0,0]`），推荐设置以保证连接稳定。
 
-WARP endpoint 默认用域名 `engage.cloudflareclient.com`（A/AAAA 双栈）。
-IPv6-only 机器如遇解析问题，可覆盖：
-
-```bash
-WARP_SERVER=2606:4700:d0::a29f:c001   # 强制 IPv6 endpoint
-WARP_IPV6=2606:4700:xxx/128           # warp-reg 输出的 IPv6 字段，加入隧道本机地址
-```
+WARP endpoint 默认为域名 `engage.cloudflareclient.com`（A/AAAA 双栈）。
+可选设置 `WARP_IPV6=2606:4700:xxx/128`（warp-reg 输出的 IPv6 字段），
+将账号分配的 WARP IPv6 加入隧道本机地址，形成双栈隧道。
 
 ## 三条 WS 路径
 

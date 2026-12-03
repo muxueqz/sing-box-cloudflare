@@ -17,13 +17,12 @@ if [ -z "$WARP_PRIVATE_KEY" ]; then
 fi
 
 if [ -z "$WARP_RESERVED" ]; then
-  echo "Error: WARP_RESERVED is required, e.g. WARP_RESERVED=[123,45,78] (from warp-reg output)."
-  exit 1
+  echo "Warning: WARP_RESERVED not set, falling back to [0,0,0]. Connection may be unstable; get the real value with warp-reg or wgcf."
+  WARP_RESERVED='[0,0,0]'
 fi
 
 echo "--- Generating configurations ---"
-# WARP endpoint 与本机地址：默认域名（A/AAAA 双栈），IPv6-only 机器可覆盖为 IPv6 地址
-WARP_SERVER="${WARP_SERVER:-engage.cloudflareclient.com}"
+# WARP 隧道本机地址：WARP_IPV6 设置时为双栈（IPv4 + 账号分配的 WARP IPv6）
 if [ -n "${WARP_IPV6:-}" ]; then
     WARP_LOCAL_ADDRESS="[\"172.16.0.2/32\",\"$WARP_IPV6\"]"
 else
@@ -31,7 +30,7 @@ else
 fi
 # 替换环境变量并生成最终配置文件
 envsubst '$UUID' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
-envsubst '$UUID $WARP_PRIVATE_KEY $WARP_RESERVED $WARP_SERVER $WARP_LOCAL_ADDRESS' < /etc/sing-box/config.json.template > /etc/sing-box/config.json
+envsubst '$UUID $WARP_PRIVATE_KEY $WARP_RESERVED $WARP_LOCAL_ADDRESS' < /etc/sing-box/config.json.template > /etc/sing-box/config.json
 
 echo "--- Starting sing-box ---"
 sing-box run -c /etc/sing-box/config.json &
