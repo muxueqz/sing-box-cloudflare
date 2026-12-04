@@ -114,20 +114,17 @@
         "outbound": "direct"
       },
       {
-        "inbound": "vless-no-google-warp",
-        "ip_cidr": [
-          "0.0.0.0/0"
-        ],
-        "outbound": "warp-out"
+        "action": "resolve",
+        "server": "local",
+        "strategy": "prefer_ipv6"
       },
       {
-        "inbound": "vless-in",
         "ip_cidr": [
-          "0.0.0.0/0"
+          "::/0"
         ],
-        "outbound": "warp-out"
+        "outbound": "direct"
       }
     ],
-    "final": "direct"
+    "final": "warp-out"
   }
 }
