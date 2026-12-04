@@ -2,6 +2,14 @@
   "log": {
     "level": "info"
   },
+  "dns": {
+    "servers": [
+      {
+        "type": "local",
+        "tag": "local"
+      }
+    ]
+  },
   "inbounds": [
     {
       "type": "vless",
@@ -64,6 +72,10 @@
       "mtu": 1280,
       "address": $WARP_LOCAL_ADDRESS,
       "private_key": "$WARP_PRIVATE_KEY",
+      "domain_resolver": {
+        "server": "local",
+        "strategy": "prefer_ipv6"
+      },
       "peers": [
         {
           "address": "engage.cloudflareclient.com",
@@ -77,7 +89,14 @@
     }
   ],
   "route": {
+    "default_domain_resolver": {
+      "server": "local",
+      "strategy": "prefer_ipv6"
+    },
     "rules": [
+      {
+        "action": "sniff"
+      },
       {
         "inbound": "vless-no-warp",
         "outbound": "direct"
