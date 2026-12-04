@@ -32,8 +32,10 @@ sudo ./deploy-docker-img.sh stop      # 停止并移除容器
 
 ## WARP 密钥
 
-`WARP_PRIVATE_KEY` / `WARP_RESERVED` 用于 sing-box wireguard 出站（IPv4 流量走
-WARP，Google 域名与 IPv6 直连）。一次性获取方式（任选其一，需有 IPv4 网络）：
+`USE_WARP` 默认为 `false`：全部流量直连（使用 `config.json.template`）。
+在 `.env` 里设置 `USE_WARP=true` 后启用 WARP（使用 `config-warp.json.template`）：
+IPv4 流量经 sing-box wireguard 出站走 Cloudflare WARP，Google 域名与 IPv6 直连；
+`WARP_PRIVATE_KEY`、`WARP_RESERVED` 此时必填。一次性获取方式（任选其一，需有 IPv4 网络）：
 
 ```bash
 # 方式一：warp-reg（单二进制）

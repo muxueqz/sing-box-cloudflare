@@ -16,7 +16,8 @@ COPY --from=cloudflared-src /usr/local/bin/cloudflared /usr/local/bin/cloudflare
 
 # 复制配置模板和启动脚本
 COPY nginx.conf.template /etc/nginx/nginx.conf.template
-COPY sing-box.json.template /etc/sing-box/config.json.template
+COPY config.json.template /etc/sing-box/config.json.template
+COPY config-warp.json.template /etc/sing-box/config-warp.json.template
 COPY entrypoint.sh /entrypoint.sh
 
 # 赋予执行权限
@@ -25,7 +26,9 @@ RUN chmod +x /entrypoint.sh
 # 默认环境变量（可以在运行时覆盖）
 ENV UUID=""
 ENV TUNNEL_TOKEN=""
-# WARP 账号密钥（warp-reg 或 wgcf 生成，见 README）
+# USE_WARP=false 使用 config.json.template（全部直连）；true 使用 config-warp.json.template
+ENV USE_WARP="false"
+# WARP 账号密钥（warp-reg 或 wgcf 生成，见 README），USE_WARP=true 时必填
 ENV WARP_PRIVATE_KEY=""
 ENV WARP_RESERVED=""
 # 注册时分配的 WARP IPv6（形如 2606:4700:xxx/128），填了会加入隧道本机地址

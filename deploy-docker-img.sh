@@ -8,6 +8,7 @@
 # 凭据：仓库根目录 .env 需包含以下变量：
 #   UUID=your-uuid
 #   TUNNEL_TOKEN=your-cloudflare-tunnel-token
+# 可选：USE_WARP=true 启用 WARP 出站（默认 false，全部直连），启用时还需：
 #   WARP_PRIVATE_KEY=your-warp-private-key
 #   WARP_RESERVED=[123,45,78]     # 可选，默认 [0,0,0]，推荐设置
 # 可选（IPv6-only 机器）：
