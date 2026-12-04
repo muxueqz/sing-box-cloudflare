@@ -33,5 +33,9 @@ ENV WARP_PRIVATE_KEY=""
 ENV WARP_RESERVED=""
 # 注册时分配的 WARP IPv6（形如 2606:4700:xxx/128），填了会加入隧道本机地址
 ENV WARP_IPV6=""
+# Reality 443 入站：私钥由 sing-box generate reality-keypair 生成，见 README
+ENV REALITY_PRIVATE_KEY=""
+ENV REALITY_SERVER_NAME="www.microsoft.com"
+ENV REALITY_SHORT_ID=""
 
 ENTRYPOINT ["/entrypoint.sh"]

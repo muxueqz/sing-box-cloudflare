@@ -13,6 +13,10 @@
 #   WARP_RESERVED=[123,45,78]     # 可选，默认 [0,0,0]，推荐设置
 # 可选（IPv6-only 机器）：
 #   WARP_IPV6=2606:4700:xxx/128   # warp-reg 输出的 IPv6 字段，加入隧道本机地址
+# Reality 443 入站（必填私钥，见 README 的生成方法）：
+#   REALITY_PRIVATE_KEY=your-reality-private-key
+#   REALITY_SERVER_NAME=www.microsoft.com   # 可选，默认 www.microsoft.com
+#   REALITY_SHORT_ID=0123abcd               # 可选，建议 8 位 hex
 # WARP 密钥获取（一次性，任选其一）：
 #   warp-reg: https://github.com/badafans/warp-reg
 #   wgcf:     wgcf register --accept-tos && wgcf generate

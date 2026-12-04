@@ -42,10 +42,23 @@ case "$USE_WARP" in
     ;;
 esac
 
+# Reality 443 入站（两种模式共用），密钥必须提供
+if [ -z "$REALITY_PRIVATE_KEY" ]; then
+  echo "Error: REALITY_PRIVATE_KEY is required. Generate with: sing-box generate reality-keypair"
+  exit 1
+fi
+REALITY_SERVER_NAME="${REALITY_SERVER_NAME:-www.microsoft.com}"
+if [ -z "$REALITY_SHORT_ID" ]; then
+  echo "Warning: REALITY_SHORT_ID not set, using empty short_id. Recommend an 8-char hex for anti-fingerprinting."
+  REALITY_SHORT_ID=""
+fi
+# envsubst 只读环境变量，必须 export
+export UUID REALITY_PRIVATE_KEY REALITY_SERVER_NAME REALITY_SHORT_ID
+
 echo "--- Generating configurations (USE_WARP=$USE_WARP) ---"
 # 替换环境变量并生成最终配置文件
-envsubst '$UUID' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
-envsubst '$UUID $WARP_PRIVATE_KEY $WARP_RESERVED $WARP_LOCAL_ADDRESS' < "$CONFIG_TEMPLATE" > /etc/sing-box/config.json
+envsubst '$UUID $REALITY_PRIVATE_KEY $REALITY_SERVER_NAME $REALITY_SHORT_ID' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
+envsubst '$UUID $WARP_PRIVATE_KEY $WARP_RESERVED $WARP_LOCAL_ADDRESS $REALITY_PRIVATE_KEY $REALITY_SERVER_NAME $REALITY_SHORT_ID' < "$CONFIG_TEMPLATE" > /etc/sing-box/config.json
 
 # 渲染结果快速校验：环境变量缺失/非法时立即失败，给出可定位的错误
 if ! sing-box check -c /etc/sing-box/config.json; then

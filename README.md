@@ -54,6 +54,42 @@ WARP endpoint 默认为域名 `engage.cloudflareclient.com`（A/AAAA 双栈）�
 可选设置 `WARP_IPV6=2606:4700:xxx/128`（warp-reg 输出的 IPv6 字段），
 将账号分配的 WARP IPv6 加入隧道本机地址，形成双栈隧道。
 
+## Reality 443 入站
+
+容器同时监听 **TCP 443**（VLESS + Reality + XTLS-Vision），与 WS 路径相互独立：
+
+- 密钥生成（一次性，任意有 sing-box 的机器）：
+
+```bash
+sing-box generate reality-keypair
+# 输出 PrivateKey / PublicKey：
+#   PrivateKey → .env 的 REALITY_PRIVATE_KEY（服务端）
+#   PublicKey  → 客户端配置的 publicKey
+```
+
+- `REALITY_SERVER_NAME` 默认 `www.microsoft.com`（要求目标站支持 TLSv1.3 + H2、非跳转域名）
+- `REALITY_SHORT_ID` 可选（建议 8 位 hex，如 `0123abcd`），用于抗指纹随机化
+
+## mihomo / Clash.Meta 客户端配置
+
+```yaml
+proxies:
+  - name: sing-box-reality
+    type: vless
+    server: <服务器IPv6地址>
+    port: 443
+    uuid: <与 .env 相同的 UUID>
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.microsoft.com
+    reality-opts:
+      public-key: <reality-keypair 输出的 PublicKey>
+      short-id: "<与 .env 相同的 REALITY_SHORT_ID>"
+    client-fingerprint: chrome
+```
+
 ## 三条 WS 路径
 
 | 路径 | Google 域名 | 其他 IPv4 | IPv6 |
